@@ -1,0 +1,37 @@
+<div class="controls">
+  <input
+    placeholder="Filtrar..."
+    [value]="state.filter()"
+    (input)="onFilterChange($event)" />
+
+  <input
+    placeholder="Nombre nuevo item..."
+    [value]="newItemName()"
+    (input)="onNewItemNameChange($event)"
+    (keyup.enter)="addItem()" />
+  <button (click)="addItem()">Añadir</button> </div>
+
+@if (state.filtered().length === 0 && state.filter()) {
+  <p>No hay elementos que coincidan con el filtro "{{state.filter()}}".</p>
+} @else {
+  <ul>
+    @for (item of state.filtered(); track item.id) {
+      <li>
+        <strong>{{ item.name }}</strong> <small>#{{ item.id }}</small>
+        <button (click)="state.remove(item.id)">remove</button>
+      </li>
+    } @empty {
+      <li>No hay elementos en la lista.</li>
+    }
+  </ul>
+}
+
+<hr style="margin: 30px 0;">
+
+<h2>Demostración de @defer</h2>
+<p>Desplázate hacia abajo para ver el componente pesado. Su carga se diferirá hasta que entre en el viewport.</p>
+
+<div style="height: 150vh; background-color: #f0f0f0; padding: 10px; margin-bottom: 20px; display: flex; align-items: flex-end;">
+  <span>(Espacio para forzar el scroll)</span>
+</div>
+
